@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración | LENTE BASKET 24</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #090909;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .panel {
+      width: 100%;
+      max-width: 410px;
+      padding: 35px;
+      background: #151515;
+      border: 1px solid #333;
+      border-radius: 15px;
+      text-align: center;
+    }
+    .logo {
+      width: 85px;
+      height: 85px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+    h1 { font-size: 23px; letter-spacing: 2px; }
+    .sub { color: #999; font-size: 13px; margin-bottom: 28px; }
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0;
+      background: #222;
+      color: white;
+      border: 1px solid #444;
+      border-radius: 7px;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      background: white;
+      color: black;
+      border: none;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #ccc; }
+    #mensaje { color: #bbb; font-size: 13px; margin-top: 18px; }
+    a { color: #aaa; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <img src="logo-lente-basket-24.jpg" class="logo" alt="Logo LENTE BASKET 24">
+    <h1>LENTE BASKET 24</h1>
+    <p class="sub">PANEL PRIVADO DE ADMINISTRACIÓN</p>
+
+    <form id="loginForm">
+      <input id="correo" type="email" placeholder="Correo electrónico" required>
+      <input id="clave" type="password" placeholder="Contraseña" required>
+      <button type="submit">INICIAR SESIÓN</button>
+    </form>
+
+    <p id="mensaje">Acceso exclusivo para administradores.</p>
+    <a href="index.html">Volver al portafolio</a>
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://xlmvnuklmfgxpojfxrzv.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_hcT6B8VR9iC-O9mUEpyqhA_Z7dRdtRx";
+    const ADMIN_UID = "cd3b36f0-1525-4fdb-8d02-cb6e9c2280b3";
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const mensaje = document.getElementById("mensaje");
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      mensaje.textContent = "Comprobando acceso...";
+
+      const email = document.getElementById("correo").value.trim();
+      const password = document.getElementById("clave").value;
+
+      const { data, error } = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        mensaje.textContent = "No se pudo iniciar sesión. Revisa tus datos.";
+        return;
+      }
+
+      if (data.user.id !== ADMIN_UID) {
+        await db.auth.signOut();
+        mensaje.textContent = "Esta cuenta no tiene permiso de administrador.";
+        return;
+      }
+
+      mensaje.textContent = "Acceso confirmado. Estamos preparando el panel...";
+    });
+  </script>
+</body>
+</html>
