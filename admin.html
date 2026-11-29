@@ -101,12 +101,7 @@
         email,
         password
       });
-
-      if (error) {
-        mensaje.textContent = "No se pudo iniciar sesión. Revisa tus datos.";
-        return;
-      }
-
+      
      if (error) {
   mensaje.textContent = "Error: " + error.message;
   return;
