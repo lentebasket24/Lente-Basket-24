@@ -111,7 +111,7 @@ label{font-size:13px;color:#ccc}
         </select>
         <label>Selecciona tus fotografías</label>
         <input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
-        <p class="muted">Se guardarán los archivos originales en almacenamiento privado.</p>
+        <p class="muted">Se guardará el original y una copia optimizada en almacenamiento privado.</p>
         <button class="primary" type="submit">SUBIR FOTOGRAFÍAS</button>
       </form>
       <p id="uploadMessage"></p>
@@ -137,6 +137,33 @@ let galleries = [];
 
 function showMessage(id,text){
   $(id).textContent = text;
+}
+
+// Crea una copia optimizada sin modificar el archivo original.
+async function crearVistaPrevia(file){
+  const bitmap = await createImageBitmap(file);
+  const maxDimension = 2000;
+  const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+  const width = Math.max(1, Math.round(bitmap.width * scale));
+  const height = Math.max(1, Math.round(bitmap.height * scale));
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+
+  const context = canvas.getContext("2d");
+  context.drawImage(bitmap, 0, 0, width, height);
+  bitmap.close();
+
+  const blob = await new Promise(resolve => {
+    canvas.toBlob(resolve, "image/webp", 0.84);
+  });
+
+  if(!blob){
+    throw new Error("No se pudo crear la copia de visualización.");
+  }
+
+  return blob;
 }
 
 async function verifySession(){
@@ -277,7 +304,6 @@ $("uploadForm").addEventListener("submit",async e=>{
   }
 
   showMessage("uploadMessage","Preparando fotografías...");
-
   let completed=0;
 
   for(const file of files){
@@ -287,35 +313,64 @@ $("uploadForm").addEventListener("submit",async e=>{
     }
 
     const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-    const path=currentUser.id+"/"+galleryId+"/"+Date.now()+"-"+crypto.randomUUID()+"-"+safeName;
+    const uniqueName=Date.now()+"-"+crypto.randomUUID();
+    const originalPath=currentUser.id+"/"+galleryId+"/"+uniqueName+"-"+safeName;
+    let previewPath=null;
 
-    const {error:storageError}=await db.storage
+    // Guarda el original en el bucket privado.
+    const {error:originalError}=await db.storage
       .from("originales")
-      .upload(path,file,{contentType:file.type,upsert:false});
+      .upload(originalPath,file,{contentType:file.type,upsert:false});
 
-    if(storageError){
-      showMessage("uploadMessage","Error al subir "+file.name+": "+storageError.message);
+    if(originalError){
+      showMessage("uploadMessage","Error al subir el original "+file.name+": "+originalError.message);
       return;
     }
 
-    const {error:dbError}=await db.from("fotos").insert({
-      galeria_id:galleryId,
-      nombre:file.name,
-      archivo_original:path,
-      archivo_vista:null
-    });
+    try{
+      // Genera una copia WebP más ligera para mostrar en las galerías.
+      const previewBlob=await crearVistaPrevia(file);
+      previewPath=currentUser.id+"/"+galleryId+"/"+uniqueName+".webp";
 
-    if(dbError){
-      showMessage("uploadMessage","El archivo se subió, pero no se pudo registrar: "+dbError.message);
+      const {error:previewError}=await db.storage
+        .from("vistas")
+        .upload(previewPath,previewBlob,{
+          contentType:"image/webp",
+          upsert:false
+        });
+
+      if(previewError){
+        await db.storage.from("originales").remove([originalPath]);
+        showMessage("uploadMessage","No se pudo guardar la vista previa: "+previewError.message);
+        return;
+      }
+
+      // Registra las dos ubicaciones en la tabla fotos.
+      const {error:dbError}=await db.from("fotos").insert({
+        galeria_id:galleryId,
+        nombre:file.name,
+        archivo_original:originalPath,
+        archivo_vista:previewPath
+      });
+
+      if(dbError){
+        await db.storage.from("originales").remove([originalPath]);
+        await db.storage.from("vistas").remove([previewPath]);
+        showMessage("uploadMessage","No se pudo registrar la fotografía: "+dbError.message);
+        return;
+      }
+    }catch(error){
+      await db.storage.from("originales").remove([originalPath]);
+      showMessage("uploadMessage","Error preparando "+file.name+": "+error.message);
       return;
     }
 
     completed++;
-    showMessage("uploadMessage","Subiendo... "+completed+" de "+files.length);
+    showMessage("uploadMessage","Procesando... "+completed+" de "+files.length);
   }
 
   $("uploadForm").reset();
-  showMessage("uploadMessage","¡"+completed+" fotografías guardadas correctamente!");
+  showMessage("uploadMessage","¡"+completed+" fotografías guardadas con su copia de visualización!");
   await loadGalleries();
 });
 
@@ -323,4 +378,5 @@ verifySession();
 </script>
 </body>
 </html>
+
 
