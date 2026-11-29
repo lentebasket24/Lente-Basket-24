@@ -107,12 +107,10 @@
         return;
       }
 
-      if (data.user.id !== ADMIN_UID) {
-        await db.auth.signOut();
-        mensaje.textContent = "Esta cuenta no tiene permiso de administrador.";
-        return;
-      }
-
+     if (error) {
+  mensaje.textContent = "Error: " + error.message;
+  return;
+}
       mensaje.textContent = "Acceso confirmado. Estamos preparando el panel...";
     });
   </script>
