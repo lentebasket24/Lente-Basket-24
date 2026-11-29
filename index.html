@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>LENTE BASKET 24 | Fotografía deportiva</title>
+  <meta name="description" content="LENTE BASKET 24: fotografía deportiva, baloncesto y momentos inolvidables.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #090909;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 25px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 5;
+      border-bottom: 1px solid #ffffff16;
+    }
+
+    .brand {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    nav { display: flex; gap: 30px; }
+
+    nav a {
+      color: #ccc;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      transition: .3s;
+    }
+
+    nav a:hover { color: white; }
+
+    .hero {
+      min-height: 760px;
+      height: 100vh;
+      max-height: 950px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 45%, #454545 0%, #202020 24%, #0c0c0c 62%, #050505 100%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 650px;
+      height: 650px;
+      right: -190px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #ffffff24, #ffffff08 48%, transparent 70%);
+      filter: blur(35px);
+    }
+
+    .ball {
+      position: absolute;
+      width: min(48vw, 560px);
+      right: -85px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-17deg);
+      opacity: .35;
+      filter: grayscale(1) contrast(1.15);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 100px 20px 40px;
+    }
+
+    .logo {
+      width: 145px;
+      height: 145px;
+      object-fit: contain;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 10px 25px #000);
+    }
+
+    .eyebrow {
+      color: #c3c3c3;
+      font-size: 11px;
+      letter-spacing: 5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(55px, 10vw, 112px);
+      font-weight: 900;
+      line-height: .9;
+      letter-spacing: 2px;
+      text-shadow: 0 8px 35px #000;
+    }
+
+    h1 span { color: #aaa; }
+
+    .subtitle {
+      color: #c4c4c4;
+      margin-top: 24px;
+      font-size: 13px;
+      letter-spacing: 3px;
+      font-weight: 500;
+    }
+
+    .description {
+      max-width: 510px;
+      margin: 18px auto 30px;
+      color: #a8a8a8;
+      line-height: 1.8;
+      font-size: 13px;
+    }
+
+    .main-button {
+      display: inline-block;
+      padding: 15px 30px;
+      border: 1px solid #aaa;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      transition: .3s;
+    }
+
+    .main-button:hover {
+      background: white;
+      color: black;
+    }
+
+    .section {
+      padding: 100px 8%;
+    }
+
+    .section-heading {
+      margin-bottom: 45px;
+    }
+
+    .section-heading small {
+      color: #888;
+      font-size: 10px;
+      letter-spacing: 4px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(38px, 6vw, 65px);
+      margin-top: 10px;
+      text-transform: uppercase;
+    }
+
+    .section-heading p {
+      color: #999;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-card {
+      min-height: 260px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, #555, #242424 55%, #111);
+      border: 1px solid #ffffff17;
+      display: flex;
+      align-items: flex-end;
+      padding: 25px;
+      transition: .3s;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      border-color: #aaa;
+    }
+
+    .gallery-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 30px;
+      text-transform: uppercase;
+    }
+
+    .gallery-card p {
+      color: #aaa;
+      font-size: 11px;
+      margin-top: 7px;
+    }
+
+    .about {
+      background: linear-gradient(110deg, #181818, #090909);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .about h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(40px, 6vw, 65px);
+      line-height: .95;
+    }
+
+    .about p {
+      color: #aaa;
+      font-size: 13px;
+      line-height: 2;
+      margin-top: 20px;
+    }
+
+    .about-mark {
+      min-height: 300px;
+      border: 1px solid #ffffff22;
+      background: radial-gradient(circle, #454545, #171717 65%, #090909);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 90px;
+      font-weight: 900;
+      color: #ffffff30;
+    }
+
+    footer {
+      padding: 35px 8%;
+      border-top: 1px solid #ffffff19;
+      color: #777;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media(max-width: 750px) {
+      header { padding: 20px 5%; }
+      nav { gap: 12px; }
+      nav a { font-size: 9px; letter-spacing: .5px; }
+      .brand { font-size: 17px; }
+      .hero { min-height: 700px; }
+      .ball { width: 85vw; right: -35%; opacity: .22; }
+      .logo { width: 120px; height: 120px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-card { min-height: 230px; }
+      .about { grid-template-columns: 1fr; }
+      .about-mark { min-height: 200px; }
+      .section { padding: 75px 6%; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">LENTE BASKET 24</div>
+  <nav>
+    <a href="#inicio">INICIO</a>
+    <a href="#galerias">GALERÍAS</a>
+    <a href="#nosotros">NOSOTROS</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+
+    <img class="ball"
+      src="https://images.unsplash.com/photo-1519861531473-9200262188bf?w=1000"
+      alt="Balón de baloncesto">
+
+    <div class="hero-content">
+
+      <img class="logo"
+        src="logo-lente-basket-24.jpg"
+        alt="Logo Lente Basket 24">
+
+      <div class="eyebrow">SPORTS PHOTOGRAPHY</div>
+
+      <h1>LENTE BASKET <span>24</span></h1>
+
+      <div class="subtitle">FOTOGRAFÍA DEPORTIVA</div>
+
+      <p class="description">
+        Capturamos la pasión, la energía y cada momento
+        que hace del baloncesto algo extraordinario.
+      </p>
+
+      <a href="#galerias" class="main-button">
+        EXPLORAR GALERÍAS
+      </a>
+
+    </div>
+  </section>
+
+  <section class="section" id="galerias">
+
+    <div class="section-heading">
+      <small>NUESTRO TRABAJO</small>
+      <h2>GALERÍAS DESTACADAS</h2>
+      <p>Los mejores momentos dentro y fuera de la cancha.</p>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+
+      <article class="gallery-card">
+        <div>
+          <h3>Partidos</h3>
+          <p>Momentos de máxima intensidad.</p>
+        </div>
+      </article>
+
+      <article class="gallery-card">
+        <div>
+          <h3>Torneos</h3>
+          <p>La emoción de cada competencia.</p>
+        </div>
+      </article>
+
+      <article class="gallery-card">
+        <div>
+          <h3>Jugadores</h3>
+          <p>Talento, esfuerzo y pasión.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section about" id="nosotros">
+
+    <div>
+      <small style="color:#888;letter-spacing:4px;font-size:10px">
+        NUESTRA IDENTIDAD
+      </small>
+
+      <h2>EL JUEGO<br>EN CADA<br>FOTOGRAFÍA.</h2>
+
+      <p>
+        LENTE BASKET 24 nace de la pasión por el baloncesto
+        y la fotografía. Nuestro objetivo es conservar esos
+        instantes que cuentan una historia: cada jugada,
+        cada esfuerzo y cada celebración.
+      </p>
+    </div>
+
+    <div class="about-mark">LB 24</div>
+
+  </section>
+</main>
+
+<footer>
+  <span>LENTE BASKET 24</span>
+  <span>FOTOGRAFÍA DEPORTIVA</span>
+  <span>© 2026 · TODOS LOS DERECHOS RESERVADOS</span>
+</footer>
+
+</body>
+</html>
