@@ -2,112 +2,326 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administración | LENTE BASKET 24</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #090909;
-      color: white;
-      font-family: Arial, sans-serif;
-      padding: 20px;
-    }
-    .panel {
-      width: 100%;
-      max-width: 410px;
-      padding: 35px;
-      background: #151515;
-      border: 1px solid #333;
-      border-radius: 15px;
-      text-align: center;
-    }
-    .logo {
-      width: 85px;
-      height: 85px;
-      object-fit: cover;
-      border-radius: 50%;
-      margin-bottom: 15px;
-    }
-    h1 { font-size: 23px; letter-spacing: 2px; }
-    .sub { color: #999; font-size: 13px; margin-bottom: 28px; }
-    input {
-      width: 100%;
-      padding: 14px;
-      margin: 8px 0;
-      background: #222;
-      color: white;
-      border: 1px solid #444;
-      border-radius: 7px;
-      outline: none;
-    }
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 15px;
-      background: white;
-      color: black;
-      border: none;
-      border-radius: 7px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button:hover { background: #ccc; }
-    #mensaje { color: #bbb; font-size: 13px; margin-top: 18px; }
-    a { color: #aaa; font-size: 13px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin | LENTE BASKET 24</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{height:75px;background:#111;border-bottom:1px solid #292929;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:bold;letter-spacing:2px}
+.brand img{width:43px;height:43px;border-radius:50%;object-fit:cover}
+.red{color:#e3262e}
+.logout{background:#242424;color:white;border:1px solid #444;padding:10px 16px;border-radius:7px}
+main{max-width:1100px;margin:auto;padding:35px 22px}
+.welcome{margin-bottom:28px}
+.welcome h1{font-size:30px;margin:0 0 8px}
+.muted{color:#999;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:25px 0}
+.stat,.section{background:#151515;border:1px solid #2b2b2b;border-radius:12px;padding:22px}
+.stat small{color:#999}
+.stat strong{display:block;font-size:28px;margin-top:10px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+h2{font-size:19px;margin:0 0 20px}
+input,textarea,select{width:100%;padding:13px;margin:7px 0 15px;background:#222;color:white;border:1px solid #444;border-radius:7px}
+textarea{min-height:85px;resize:vertical}
+label{font-size:13px;color:#ccc}
+.primary{background:#d71920;color:white;border:0;border-radius:7px;padding:13px 18px;font-weight:bold}
+.primary:hover{background:#a91218}
+.secondary{background:#292929;color:white;border:1px solid #444;border-radius:7px;padding:10px 14px}
+.gallery{border-top:1px solid #333;padding:16px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.gallery strong{display:block;margin-bottom:5px}
+.tag{font-size:11px;color:#ff777c}
+#login{max-width:420px;margin:10vh auto;background:#151515;border:1px solid #333;padding:32px;border-radius:14px;text-align:center}
+#login img{width:85px;height:85px;border-radius:50%;object-fit:cover}
+#login h1{font-size:23px;letter-spacing:2px}
+#message,#uploadMessage{font-size:13px;color:#ff8585;min-height:18px}
+.hidden{display:none!important}
+.check{display:flex;align-items:center;gap:9px;margin:0 0 15px}
+.check input{width:auto;margin:0}
+@media(max-width:700px){.layout{grid-template-columns:1fr}header{padding:0 16px}.welcome h1{font-size:25px}}
+</style>
 </head>
 <body>
-  <main class="panel">
-    <img src="logo-lente-basket-24.jpg" class="logo" alt="Logo LENTE BASKET 24">
-    <h1>LENTE BASKET 24</h1>
-    <p class="sub">PANEL PRIVADO DE ADMINISTRACIÓN</p>
 
-    <form id="loginForm">
-      <input id="correo" type="email" placeholder="Correo electrónico" required>
-      <input id="clave" type="password" placeholder="Contraseña" required>
-      <button type="submit">INICIAR SESIÓN</button>
-    </form>
+<section id="login">
+  <img src="logo-lente-basket-24.jpg" alt="Logo">
+  <h1>LENTE BASKET <span class="red">24</span></h1>
+  <p class="muted">PANEL PRIVADO DE ADMINISTRACIÓN</p>
+  <form id="loginForm">
+    <input id="email" type="email" placeholder="Correo electrónico" required>
+    <input id="password" type="password" placeholder="Contraseña" required>
+    <button class="primary" style="width:100%">INICIAR SESIÓN</button>
+  </form>
+  <p id="message">Acceso exclusivo para administradores.</p>
+  <a href="index.html" style="color:#aaa;font-size:13px">Volver al portafolio</a>
+</section>
 
-    <p id="mensaje">Acceso exclusivo para administradores.</p>
-    <a href="index.html">Volver al portafolio</a>
-  </main>
+<div id="dashboard" class="hidden">
+<header>
+  <div class="brand">
+    <img src="logo-lente-basket-24.jpg" alt="Logo">
+    <span>LENTE BASKET <span class="red">24</span></span>
+  </div>
+  <button id="logout" class="logout">Cerrar sesión</button>
+</header>
 
-  <script>
-    const SUPABASE_URL = "https://xlmvnuklmfgxpojfxrzv.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_hcT6B8VR9iC-O9mUEpyqhA_Z7dRdtRx";
-    const ADMIN_UID = "cd3b36f0-1525-4fdb-8d02-cb6e9c2280b3";
+<main>
+  <div class="welcome">
+    <p class="red" style="font-size:12px;letter-spacing:3px">ADMINISTRACIÓN</p>
+    <h1>Panel de control</h1>
+    <p class="muted">Administra tus fotografías y galerías deportivas.</p>
+  </div>
 
-    const db = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
+  <div class="stats">
+    <div class="stat"><small>GALERÍAS CREADAS</small><strong id="totalGalleries">0</strong></div>
+    <div class="stat"><small>FOTOGRAFÍAS REGISTRADAS</small><strong id="totalPhotos">0</strong></div>
+  </div>
 
-    const mensaje = document.getElementById("mensaje");
+  <div class="layout">
+    <section class="section">
+      <h2><span class="red">01.</span> Nueva galería</h2>
+      <form id="galleryForm">
+        <label>Nombre de la galería</label>
+        <input id="title" placeholder="Ej. Final del torneo 2026" required>
+        <label>Equipo o torneo</label>
+        <input id="team" placeholder="Ej. Los Tigres">
+        <label>Fecha del partido</label>
+        <input id="date" type="date">
+        <label>Descripción</label>
+        <textarea id="description" placeholder="Información sobre el partido..."></textarea>
+        <label class="check">
+          <input id="publicGallery" type="checkbox">
+          Marcar galería como pública
+        </label>
+        <button class="primary" type="submit">CREAR GALERÍA</button>
+      </form>
+      <p id="galleryMessage" class="muted"></p>
+    </section>
 
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      mensaje.textContent = "Comprobando acceso...";
+    <section class="section">
+      <h2><span class="red">02.</span> Subir fotografías</h2>
+      <form id="uploadForm">
+        <label>Selecciona una galería</label>
+        <select id="gallerySelect" required>
+          <option value="">Primero crea una galería</option>
+        </select>
+        <label>Selecciona tus fotografías</label>
+        <input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+        <p class="muted">Se guardarán los archivos originales en almacenamiento privado.</p>
+        <button class="primary" type="submit">SUBIR FOTOGRAFÍAS</button>
+      </form>
+      <p id="uploadMessage"></p>
+    </section>
+  </div>
 
-      const email = document.getElementById("correo").value.trim();
-      const password = document.getElementById("clave").value;
+  <section class="section" style="margin-top:20px">
+    <h2><span class="red">03.</span> Mis galerías</h2>
+    <div id="galleryList"><p class="muted">Cargando galerías...</p></div>
+  </section>
+</main>
+</div>
 
-      const { data, error } = await db.auth.signInWithPassword({
-        email,
-        password
-      });
-      
-     if (error) {
-  mensaje.textContent = "Error: " + error.message;
-  return;
+<script>
+const SUPABASE_URL = "https://xlmvnuklmfgxpojfxrzv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hcT6B8VR9iC-O9mUEpyqhA_Z7dRdtRx";
+const ADMIN_UID = "cd3b36f0-1525-4fdb-8d02-cb6e9c2280b3";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let galleries = [];
+
+function showMessage(id,text){
+  $(id).textContent = text;
 }
-      mensaje.textContent = "Acceso confirmado. Estamos preparando el panel...";
+
+async function verifySession(){
+  const {data,error} = await db.auth.getSession();
+  if(error || !data.session) return;
+  if(data.session.user.id !== ADMIN_UID){
+    await db.auth.signOut();
+    return;
+  }
+  currentUser = data.session.user;
+  showDashboard();
+}
+
+function showDashboard(){
+  $("login").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  loadGalleries();
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  showMessage("message","Comprobando acceso...");
+  const {data,error} = await db.auth.signInWithPassword({
+    email:$("email").value.trim(),
+    password:$("password").value
+  });
+  if(error){
+    showMessage("message","Error: "+error.message);
+    return;
+  }
+  if(data.user.id !== ADMIN_UID){
+    await db.auth.signOut();
+    showMessage("message","Esta cuenta no tiene permiso de administrador.");
+    return;
+  }
+  currentUser = data.user;
+  showDashboard();
+});
+
+$("logout").addEventListener("click",async()=>{
+  await db.auth.signOut();
+  location.reload();
+});
+
+async function loadGalleries(){
+  const {data,error} = await db.from("galerias")
+    .select("*").order("created_at",{ascending:false});
+
+  if(error){
+    $("galleryList").textContent="Error al cargar galerías: "+error.message;
+    return;
+  }
+
+  galleries = data || [];
+  $("totalGalleries").textContent = galleries.length;
+
+  const select = $("gallerySelect");
+  select.innerHTML = '<option value="">Selecciona una galería</option>';
+
+  galleries.forEach(g=>{
+    const option = document.createElement("option");
+    option.value = g.id;
+    option.textContent = g.titulo;
+    select.appendChild(option);
+  });
+
+  $("galleryList").innerHTML = "";
+
+  if(!galleries.length){
+    $("galleryList").innerHTML='<p class="muted">Todavía no tienes galerías. Crea tu primera galería arriba.</p>';
+  }
+
+  galleries.forEach(g=>{
+    const item = document.createElement("div");
+    item.className="gallery";
+
+    const info = document.createElement("div");
+    const name = document.createElement("strong");
+    name.textContent=g.titulo;
+    const details = document.createElement("span");
+    details.className="muted";
+    details.textContent=[g.equipo,g.fecha].filter(Boolean).join(" · ") || "Sin detalles";
+    const status = document.createElement("div");
+    status.className="tag";
+    status.textContent=g.publica ? "PÚBLICA" : "PRIVADA";
+    info.append(name,details,status);
+
+    const selectButton=document.createElement("button");
+    selectButton.className="secondary";
+    selectButton.textContent="Seleccionar";
+    selectButton.addEventListener("click",()=>{
+      $("gallerySelect").value=g.id;
+      $("photos").scrollIntoView({behavior:"smooth",block:"center"});
     });
-  </script>
+
+    item.append(info,selectButton);
+    $("galleryList").appendChild(item);
+  });
+
+  const {count,error:photoError} = await db.from("fotos")
+    .select("*",{count:"exact",head:true});
+
+  $("totalPhotos").textContent=photoError ? "—" : count;
+}
+
+$("galleryForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  showMessage("galleryMessage","Creando galería...");
+
+  const {data,error} = await db.from("galerias").insert({
+    titulo:$("title").value.trim(),
+    equipo:$("team").value.trim() || null,
+    fecha:$("date").value || null,
+    descripcion:$("description").value.trim() || null,
+    publica:$("publicGallery").checked
+  }).select().single();
+
+  if(error){
+    showMessage("galleryMessage","Error: "+error.message);
+    return;
+  }
+
+  $("galleryForm").reset();
+  showMessage("galleryMessage","¡Galería creada correctamente!");
+  await loadGalleries();
+  $("gallerySelect").value=data.id;
+});
+
+$("uploadForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const galleryId=$("gallerySelect").value;
+  const files=Array.from($("photos").files);
+
+  if(!galleryId || !files.length){
+    showMessage("uploadMessage","Selecciona una galería y fotografías.");
+    return;
+  }
+
+  showMessage("uploadMessage","Preparando fotografías...");
+
+  let completed=0;
+
+  for(const file of files){
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+      showMessage("uploadMessage","Formato no permitido: "+file.name);
+      return;
+    }
+
+    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+    const path=currentUser.id+"/"+galleryId+"/"+Date.now()+"-"+crypto.randomUUID()+"-"+safeName;
+
+    const {error:storageError}=await db.storage
+      .from("originales")
+      .upload(path,file,{contentType:file.type,upsert:false});
+
+    if(storageError){
+      showMessage("uploadMessage","Error al subir "+file.name+": "+storageError.message);
+      return;
+    }
+
+    const {error:dbError}=await db.from("fotos").insert({
+      galeria_id:galleryId,
+      nombre:file.name,
+      archivo_original:path,
+      archivo_vista:null
+    });
+
+    if(dbError){
+      showMessage("uploadMessage","El archivo se subió, pero no se pudo registrar: "+dbError.message);
+      return;
+    }
+
+    completed++;
+    showMessage("uploadMessage","Subiendo... "+completed+" de "+files.length);
+  }
+
+  $("uploadForm").reset();
+  showMessage("uploadMessage","¡"+completed+" fotografías guardadas correctamente!");
+  await loadGalleries();
+}
+
+verifySession();
+</script>
 </body>
 </html>
+
