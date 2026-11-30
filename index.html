@@ -18,7 +18,18 @@ nav a{font-size:11px;color:#bbb;text-decoration:none;letter-spacing:1.5px}
 nav a:hover{color:white}
 .hero{min-height:720px;position:relative;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 70% 50%,#454545 0%,#191919 40%,#050505 78%)}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 5%,#050505dd 43%,#05050530 100%);z-index:1}
-.hero-photo{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;opacity:.48;filter:grayscale(1) contrast(1.2);mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.hero-photo{
+  position:absolute;
+  right:0;
+  top:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  opacity:.48;
+  filter:grayscale(1) contrast(1.2);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 35%);
+}
 .hero-content{position:relative;z-index:2;padding:65px 7%;max-width:850px}
 .logo{width:125px;height:125px;object-fit:contain;margin-bottom:24px}
 h1{font-family:'Barlow Condensed';font-size:clamp(58px,8vw,105px);font-weight:900;font-style:italic;line-height:.9;letter-spacing:-2px}
@@ -89,8 +100,8 @@ footer{padding:30px 8%;border-top:1px solid #ffffff20;display:flex;justify-conte
 <main>
 <section class="hero" id="inicio">
  <img class="hero-photo"
- src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1400"
- alt="Cámara fotográfica profesional">
+src="hero-lb24.png"
+alt="Cámara y pelota de baloncesto de LENTE BASKET 24">
  <div class="hero-content">
   <img class="logo" src="logo-lente-basket-24.jpg" alt="Logo Lente Basket 24">
   <h1>LENTE BASKET <span>24</span></h1>
