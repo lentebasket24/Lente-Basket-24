@@ -355,11 +355,18 @@ function volverCategorias() {
 let fotosGaleria = [];
 let indiceFoto = 0;
 
+function actualizarContador() {
+  document.getElementById("contadorFotos").textContent =
+    (indiceFoto + 1) + " / " + fotosGaleria.length;
+}
+
 function abrirFoto(indice) {
   indiceFoto = indice;
   document.getElementById("fotoGrande").src = fotosGaleria[indiceFoto];
 
   document.getElementById("photoViewer").style.display = "flex";
+
+  actualizarContador();
 }
 
 function cambiarFoto(direccion) {
@@ -369,6 +376,7 @@ function cambiarFoto(direccion) {
     (indiceFoto + direccion + fotosGaleria.length) % fotosGaleria.length;
 
   document.getElementById("fotoGrande").src = fotosGaleria[indiceFoto];
+ actualizarContador();actualizarContador();
 }
 
 function cerrarFoto() {
