@@ -233,7 +233,7 @@ async function loadGalleries(){
   galleries.forEach(g=>{
     const option = document.createElement("option");
     option.value = g.id;
-    option.textContent = g.titulo;
+    option.textContent = `${g.titulo} — ${(g.categoria || "partidos").toUpperCase()}`;
     select.appendChild(option);
   });
 
