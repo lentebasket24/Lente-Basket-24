@@ -1,4 +1,4 @@
-f
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -324,9 +324,20 @@ async function abrirCategoria(categoria) {
   tarjeta.appendChild(aviso);
   continue;
 }
+let enlaceOriginal = null;
 
+if (foto.archivo_original) {
+  const { data: original, error: errorOriginal } = await db.storage
+    .from("originales")
+    .createSignedUrl(foto.archivo_original, 3600);
+
+  if (!errorOriginal && original?.signedUrl) {
+    enlaceOriginal = original.signedUrl;
+  }
+}
      const imagen = document.createElement("img");
 imagen.src = enlace.signedUrl;
+imagen.dataset.originalUrl = enlaceOriginal || enlace.signedUrl;
 imagen.alt = foto.nombre || "Fotografía de baloncesto";
 imagen.loading = "lazy";
 imagen.style.width = "100%";
@@ -338,9 +349,11 @@ imagen.style.transition = "transform .3s";
 imagen.onclick = function() {
   fotosGaleria = Array.from(
     fotos.querySelectorAll("img")
-  ).map(img => img.src);
+  ).map(img => img.dataset.originalUrl || img.src);
 
-  abrirFoto(fotosGaleria.indexOf(imagen.src));
+  abrirFoto(
+    fotosGaleria.indexOf(imagen.dataset.originalUrl || imagen.src)
+  );
 };
 
 fotos.appendChild(imagen);
