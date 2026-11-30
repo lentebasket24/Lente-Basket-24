@@ -160,6 +160,13 @@ footer{padding:30px 8%;border-top:1px solid #ffffff20;display:flex;justify-conte
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = "https://xlmvnuklmfgxpojfxrzv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hcT6B8VR9iC-O9mUEpyqhA_Z7dRdtRx";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 function abrirCategoria(categoria) {
   const nombres = {
     jugadores: "JUGADORES",
