@@ -149,6 +149,53 @@ footer{padding:30px 8%;border-top:1px solid #ffffff20;display:flex;justify-conte
 
   <div id="galleryResults"></div>
 </section>
+<div id="photoViewer" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.96);
+  z-index:9999;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+">
+  <button onclick="cerrarFoto()" style="
+    position:absolute;
+    top:20px;
+    right:25px;
+    background:none;
+    border:none;
+    color:white;
+    font-size:35px;
+    cursor:pointer;
+  ">×</button>
+
+  <button onclick="cambiarFoto(-1)" style="
+    position:absolute;
+    left:15px;
+    background:none;
+    border:none;
+    color:white;
+    font-size:40px;
+    cursor:pointer;
+  ">❮</button>
+
+  <img id="fotoGrande" src="" alt="Fotografía ampliada" style="
+    max-width:85%;
+    max-height:85vh;
+    object-fit:contain;
+  ">
+
+  <button onclick="cambiarFoto(1)" style="
+    position:absolute;
+    right:15px;
+    background:none;
+    border:none;
+    color:white;
+    font-size:40px;
+    cursor:pointer;
+  ">❯</button>
+</div>
 <section class="section about" id="nosotros">
  <div>
   <small>NUESTRA IDENTIDAD</small>
@@ -266,15 +313,25 @@ async function abrirCategoria(categoria) {
   continue;
 }
 
-      const imagen = document.createElement("img");
-      imagen.src = enlace.signedUrl;
-      imagen.alt = foto.nombre || "Fotografía de baloncesto";
-      imagen.loading = "lazy";
-      imagen.style.width = "100%";
-      imagen.style.height = "200px";
-      imagen.style.objectFit = "cover";
+     const imagen = document.createElement("img");
+imagen.src = enlace.signedUrl;
+imagen.alt = foto.nombre || "Fotografía de baloncesto";
+imagen.loading = "lazy";
+imagen.style.width = "100%";
+imagen.style.height = "200px";
+imagen.style.objectFit = "cover";
+imagen.style.cursor = "pointer";
+imagen.style.transition = "transform .3s";
 
-      fotos.appendChild(imagen);
+imagen.onclick = function() {
+  fotosGaleria = Array.from(
+    fotos.querySelectorAll("img")
+  ).map(img => img.src);
+
+  abrirFoto(fotosGaleria.indexOf(imagen.src));
+};
+
+fotos.appendChild(imagen);
     }
   }
 }
@@ -282,6 +339,29 @@ async function abrirCategoria(categoria) {
 function volverCategorias() {
   document.getElementById("categoryView").style.display = "none";
   document.getElementById("galerias").scrollIntoView({ behavior: "smooth" });
+}
+let fotosGaleria = [];
+let indiceFoto = 0;
+
+function abrirFoto(indice) {
+  indiceFoto = indice;
+  document.getElementById("fotoGrande").src = fotosGaleria[indiceFoto];
+
+  document.getElementById("photoViewer").style.display = "flex";
+}
+
+function cambiarFoto(direccion) {
+  if (fotosGaleria.length === 0) return;
+
+  indiceFoto =
+    (indiceFoto + direccion + fotosGaleria.length) % fotosGaleria.length;
+
+  document.getElementById("fotoGrande").src = fotosGaleria[indiceFoto];
+}
+
+function cerrarFoto() {
+  document.getElementById("photoViewer").style.display = "none";
+  document.getElementById("fotoGrande").src = "";
 }
 </script>
 </body>
