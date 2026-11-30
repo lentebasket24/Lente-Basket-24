@@ -36,7 +36,22 @@ h1 span{color:#aaa}
 .section small{color:#888;letter-spacing:4px;font-size:10px}
 .section h2{font-family:'Barlow Condensed';font-size:55px;margin:12px 0 35px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.tile{height:270px;background:linear-gradient(145deg,#444,#111);border:1px solid #ffffff20;display:flex;align-items:end;padding:25px;transition:.3s}
+.tile{
+  height:270px;
+  background:linear-gradient(145deg,#444,#111);
+  border:1px solid #ffffff20;
+  display:flex;
+  align-items:end;
+  padding:25px;
+  transition:.3s;
+  cursor:pointer;
+  position:relative;
+  z-index:2;
+}
+.tile:hover{
+  transform:translateY(-6px);
+  border-color:#d71920;
+}
 .tile:hover{transform:translateY(-5px);border-color:#aaa}
 .tile h3{font-family:'Barlow Condensed';font-size:30px;text-transform:uppercase}
 .tile p{font-size:11px;color:#bbb;margin-top:6px}
