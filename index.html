@@ -258,7 +258,13 @@ async function abrirCategoria(categoria) {
         .from("vistas")
         .createSignedUrl(foto.archivo_vista, 3600);
 
-      if (errorEnlace || !enlace?.signedUrl) continue;
+     if (errorEnlace || !enlace?.signedUrl) {
+  const aviso = document.createElement("p");
+  aviso.textContent = "Error al abrir fotografía: " +
+    (errorEnlace?.message || "No se generó el enlace.");
+  tarjeta.appendChild(aviso);
+  continue;
+}
 
       const imagen = document.createElement("img");
       imagen.src = enlace.signedUrl;
