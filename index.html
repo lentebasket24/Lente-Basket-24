@@ -101,10 +101,27 @@ footer{padding:30px 8%;border-top:1px solid #ffffff20;display:flex;justify-conte
  <small>NUESTRO TRABAJO</small>
  <h2>GALERÍAS DESTACADAS</h2>
  <div class="grid">
-  <article class="tile"><div><h3>PARTIDOS</h3><p>La intensidad de cada encuentro.</p></div></article>
-  <article class="tile"><div><h3>TORNEOS</h3><p>Los mejores momentos de cada competencia.</p></div></article>
-  <article class="tile"><div><h3>JUGADORES</h3><p>Talento y pasión por el baloncesto.</p></div></article>
- </div>
+  <article class="tile" onclick="abrirCategoria('jugadores')">
+    <div>
+      <h3>JUGADORES</h3>
+      <p>Talento y pasión por el baloncesto.</p>
+    </div>
+  </article>
+
+  <article class="tile" onclick="abrirCategoria('equipos')">
+    <div>
+      <h3>EQUIPOS</h3>
+      <p>Identidad, unión y trabajo en equipo.</p>
+    </div>
+  </article>
+
+  <article class="tile" onclick="abrirCategoria('partidos')">
+    <div>
+      <h3>PARTIDOS</h3>
+      <p>La intensidad de cada encuentro.</p>
+    </div>
+  </article>
+</div>
 </section>
 
 <section class="section about" id="nosotros">
@@ -126,5 +143,16 @@ footer{padding:30px 8%;border-top:1px solid #ffffff20;display:flex;justify-conte
  <span>FOTOGRAFÍA DEPORTIVA</span>
  <span>© 2026</span>
 </footer>
+<script>
+function abrirCategoria(categoria) {
+  const nombres = {
+    jugadores: "JUGADORES",
+    equipos: "EQUIPOS",
+    partidos: "PARTIDOS"
+  };
+
+  alert("Próximamente: galería de " + nombres[categoria]);
+}
+</script>
 </body>
 </html>
