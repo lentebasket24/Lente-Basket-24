@@ -1,4 +1,4 @@
-
+f
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -299,9 +299,9 @@ async function abrirCategoria(categoria) {
     resultados.appendChild(tarjeta);
 
     const { data: imagenes, error: errorFotos } = await db
-      .from("fotos")
-      .select("id, nombre, archivo_vista")
-      .eq("galeria_id", galeria.id);
+  .from("fotos")
+  .select("id, nombre, archivo_vista, archivo_original")
+  .eq("galeria_id", galeria.id);
 
     if (errorFotos) {
       const aviso = document.createElement("p");
