@@ -87,8 +87,15 @@ label{font-size:13px;color:#ccc}
       <form id="galleryForm">
         <label>Nombre de la galería</label>
         <input id="title" placeholder="Ej. Final del torneo 2026" required>
-        <label>Equipo o torneo</label>
-        <input id="team" placeholder="Ej. Los Tigres">
+        <label>Categoría de la galería</label>
+<select id="category" required>
+  <option value="jugadores">Jugadores</option>
+  <option value="equipos">Equipos</option>
+  <option value="partidos" selected>Partidos</option>
+</select>
+
+<label>Equipo o torneo (opcional)</label>
+<input id="team" placeholder="Ej. Los Tigres">
         <label>Fecha del partido</label>
         <input id="date" type="date">
         <label>Descripción</label>
@@ -275,6 +282,7 @@ $("galleryForm").addEventListener("submit",async e=>{
 
   const {data,error} = await db.from("galerias").insert({
     titulo:$("title").value.trim(),
+    categoria:$("category").value,
     equipo:$("team").value.trim() || null,
     fecha:$("date").value || null,
     descripcion:$("description").value.trim() || null,
