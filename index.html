@@ -75,7 +75,18 @@ footer{padding:30px 8%;border-top:1px solid #ffffff20;display:flex;justify-conte
  header{padding:0 5%;height:70px}
  nav{gap:12px}nav a{font-size:9px}
  .hero{min-height:750px;align-items:end}
- .hero-photo{width:100%;opacity:.28}
+.hero-photo{
+  position:absolute;
+  right:0;
+  top:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center center;
+  opacity:.85;
+  filter:grayscale(1) contrast(1.15);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 75%,transparent 100%);
+}
  .hero:after{background:linear-gradient(0deg,#050505 8%,#050505aa 65%,#05050555)}
  .hero-content{padding:55px 6%}
  .logo{width:105px;height:105px}
